@@ -1,0 +1,56 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: kong <kong@student.42singapore.sg>         +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/03/16 12:40:32 by kong              #+#    #+#              #
+#    Updated: 2026/03/27 15:42:34 by kong             ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+# Compiler and Flags
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -MMD -MP
+
+# Archive and Flags
+AR = ar
+ARFLAGS = rcs
+
+# Source Files
+SRCS = ops_all.c ops.c parse_data.c push_swap.c sort_small.c \
+		sort_turk.c utils_free.c utils_mergesort.c utils_ops.c \
+		utils_stack.c utils_turk_source.c utils_turk_target.c \
+		utils_turk.c utils_validate.c utils1.c utils2.c utils3.c
+
+# Library
+NAME = push_swap
+
+# Header Files
+INCLUDES = -I.
+
+OBJS = $(SRCS:.c=.o)
+DEPS = $(OBJS:.o=.d)
+
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+# Default Target
+all: $(NAME)
+
+# Build Executable
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+clean:
+	rm -f $(OBJS) $(DEPS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+-include $(DEPS)
+
+.PHONY: all clean fclean re
